@@ -6,16 +6,17 @@
 <title>What's Hiding Behind the Brands You Love? — A B2B Reveal Game</title>
 <style>
   :root {
-    --teal: #0F5252;
-    --teal-deep: #083838;
-    --teal-pale: #C8E0DD;
-    --ink: #0A2929;
-    --cream: #FBF7F0;
-    --coral: #FF6B6B;
-    --coral-pale: #FFEFEC;
+    /* Cedar Valley Jaguars — purple & gold */
+    --teal: #4B2A85;          /* royal purple — main bg */
+    --teal-deep: #1A0F2E;     /* very dark purple — for dark surfaces */
+    --teal-pale: #E8DEF5;     /* soft lavender — chip hover */
+    --ink: #1A0F2E;           /* dark text */
+    --cream: #FBF7F0;         /* cream cards */
+    --coral: #FFB81C;         /* warm gold — accent */
+    --coral-pale: #FFF4D6;    /* pale gold — wow callout bg */
     --card-bg: #FBF7F0;
-    --shadow: 0 8px 24px rgba(8, 56, 56, 0.35);
-    --shadow-strong: 0 12px 32px rgba(8, 56, 56, 0.45);
+    --shadow: 0 8px 24px rgba(26, 15, 46, 0.4);
+    --shadow-strong: 0 12px 32px rgba(26, 15, 46, 0.55);
   }
 
   * { box-sizing: border-box; }
@@ -49,6 +50,19 @@
     margin: 0;
     font-weight: 500;
     opacity: 0.85;
+  }
+
+  header .school-tag {
+    display: inline-block;
+    margin: 16px 0 0;
+    padding: 6px 14px;
+    background: var(--coral);
+    color: var(--ink);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   main {
@@ -245,6 +259,7 @@
 <header>
   <h1>What's Hiding Behind the Brands You Love?</h1>
   <p class="tagline">Type a brand or thing you love. See the secret B2B universe behind it.</p>
+  <p class="school-tag">Cedar Valley Jaguars &middot; Career Day 2026</p>
 </header>
 
 <main>
@@ -261,7 +276,7 @@
 </main>
 
 <footer>
-  Built by Veena Vadgama with Claude Code &middot; Career Day 2026
+  Built for the Cedar Valley Jaguars by Veena Vadgama with Claude Code &middot; Career Day 2026
 </footer>
 
 <script>
@@ -557,7 +572,7 @@
       <h2>This is a real career. It's mine.</h2>
       <p>I'm a <strong>B2B marketer</strong>. I help companies sell to other companies — like the ones you just saw.</p>
       <p>And I built this whole game in about 30 minutes by talking to AI. That's <strong>vibecoding</strong>.</p>
-      <p class="small">Want to learn more? Come talk to me at the booth.</p>
+      <p class="small">Built for the Cedar Valley Jaguars &middot; Come talk to me at the booth.</p>
     `;
     results.appendChild(closer);
 
