@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What's Hiding Behind the Brands You Love? — A B2B Reveal Game</title>
+<style>
+  :root {
+    --teal: #0F5252;
+    --teal-deep: #083838;
+    --teal-pale: #C8E0DD;
+    --ink: #0A2929;
+    --cream: #FBF7F0;
+    --coral: #FF6B6B;
+    --coral-pale: #FFEFEC;
+    --card-bg: #FBF7F0;
+    --shadow: 0 8px 24px rgba(8, 56, 56, 0.35);
+    --shadow-strong: 0 12px 32px rgba(8, 56, 56, 0.45);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--teal);
+    color: var(--cream);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  header {
+    text-align: center;
+    padding: 48px 24px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 0 0 12px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  header .tagline {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    margin: 0;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 64px;
+  }
+
+  .search-box {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+    margin: 24px 0 16px;
+    box-shadow: var(--shadow-strong);
+    flex-wrap: wrap;
+  }
+
+  .search-box input {
+    flex: 1;
+    min-width: 200px;
+    border: none;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .search-box input:focus {
+    box-shadow: 0 0 0 4px var(--coral);
+  }
+
+  .search-box button {
+    background: var(--coral);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 14px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .search-box button:hover { background: #ff5252; transform: translateY(-2px); }
+  .search-box button:active { transform: translateY(0); }
+
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-left: 4px;
+  }
+
+  .examples span {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-right: 4px;
+  }
+
+  .chip {
+    background: var(--cream);
+    color: var(--ink);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+    font-family: inherit;
+  }
+
+  .chip:hover { background: var(--teal-pale); transform: translateY(-1px); }
+
+  #results {
+    display: grid;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .results-header {
+    background: var(--ink);
+    color: white;
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 8px;
+  }
+
+  .results-header h2 {
+    margin: 0 0 8px;
+    font-size: 1.6rem;
+    color: var(--coral);
+  }
+
+  .results-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1rem;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 3px solid var(--ink);
+    animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card h3 {
+    margin: 0 0 4px;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--ink);
+  }
+
+  .card .role {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    color: var(--coral);
+    margin-bottom: 12px;
+  }
+
+  .card p {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .card .wow {
+    background: var(--coral-pale);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-style: italic;
+    margin: 12px 0 0;
+    border-left: 4px solid var(--coral);
+  }
+
+  .closer {
+    background: var(--ink);
+    color: white;
+    padding: 32px;
+    border-radius: 24px;
+    margin-top: 32px;
+    box-shadow: var(--shadow-strong);
+    text-align: center;
+  }
+
+  .closer h2 {
+    color: var(--coral);
+    margin: 0 0 16px;
+    font-size: 2rem;
+  }
+
+  .closer p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+    opacity: 0.95;
+  }
+
+  .closer .small {
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-top: 20px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>What's Hiding Behind the Brands You Love?</h1>
+  <p class="tagline">Type a brand or thing you love. See the secret B2B universe behind it.</p>
+</header>
+
+<main>
+  <div class="search-box">
+    <input id="brandInput" placeholder="Try: Spotify, Roblox, Doritos, Stanley Cup..." autocomplete="off" />
+    <button id="revealBtn">Reveal</button>
+  </div>
+
+  <div class="examples" id="exampleChips">
+    <span>Tap one:</span>
+  </div>
+
+  <section id="results"></section>
+</main>
+
+<footer>
+  Built by Veena Vadgama with Claude Code &middot; Career Day 2026
+</footer>
+
+<script>
+  const data = {
+    "spotify": {
+      display: "Spotify",
+      hook: "When you press play on a song, here's the hidden chain of companies that just got paid:",
+      reveals: [
+        { name: "Google Cloud", role: "Cloud Hosting", desc: "Every Spotify song streams off Google's servers. Spotify moved to Google Cloud in 2016 and pays them hundreds of millions a year.", wow: "Google literally hosts Spotify — even though YouTube Music is one of Spotify's biggest competitors." },
+        { name: "Adyen", role: "Payments", desc: "A Dutch B2B company that processes the credit-card payments when someone subscribes to Spotify Premium.", wow: "If Adyen breaks for an hour, Spotify can't take any new paid signups, anywhere in the world." },
+        { name: "DistroKid", role: "Music Distribution", desc: "A B2B service that lets ANY independent musician (even a teenager) put their songs on Spotify for $20/year.", wow: "Most of the music on Spotify isn't from record labels — it's from indie artists using companies like DistroKid." },
+        { name: "Salesforce", role: "Advertiser CRM", desc: "Helps Spotify's ad-sales team manage relationships with the brands that buy ads on the free version.", wow: "Every annoying ad you hear on free Spotify exists because of a B2B sales meeting tracked in Salesforce." },
+        { name: "Zendesk", role: "Customer Support", desc: "When you email Spotify with a problem, the message goes through Zendesk's system, not Spotify's.", wow: "The 'help center' on Spotify? That whole thing is built on a tool a B2B company sold them." }
+      ]
+    },
+    "tiktok": {
+      display: "TikTok",
+      hook: "Behind every endless scroll, this B2B army keeps things running:",
+      reveals: [
+        { name: "Akamai / Fastly", role: "Content Delivery Network", desc: "B2B companies that store TikToks on servers all around the world so videos load fast wherever you are.", wow: "Without a CDN, a TikTok would take 10+ seconds to load instead of being instant." },
+        { name: "AppLovin", role: "Mobile Ad Tech", desc: "A B2B platform that helps advertisers reach you on TikTok and other apps. Worth $100+ billion.", wow: "AppLovin's whole business is selling tools to OTHER businesses to run ads — and it's bigger than most of the brands you'd recognize." },
+        { name: "Snowflake", role: "Data Warehouse", desc: "A B2B company that stores massive amounts of TikTok user data so engineers can analyze it.", wow: "Snowflake doesn't sell anything to consumers. Every dollar they make comes from companies like TikTok paying them to store data." },
+        { name: "Stripe", role: "Creator Payouts", desc: "Pays out money to creators who make money on TikTok Shop or live gifts.", wow: "If you've ever sent a creator a virtual gift, Stripe is the B2B company that actually moves the money to them." },
+        { name: "Talent Agencies (CAA, WME)", role: "Creator Management", desc: "B2B businesses that represent big TikTok creators and negotiate brand deals on their behalf.", wow: "Top creators don't post for fun — they have agents in suits doing B2B deals on the back end." }
+      ]
+    },
+    "roblox": {
+      display: "Roblox",
+      hook: "Roblox runs on a stack of B2B tech you've never heard of:",
+      reveals: [
+        { name: "AWS", role: "Cloud Hosting", desc: "Roblox's game servers run on Amazon's cloud. Every Adopt Me trade, every Brookhaven session.", wow: "Roblox pays Amazon millions per month just to keep the servers running." },
+        { name: "Stripe / Apple Pay / Google Pay", role: "Robux Payments", desc: "These B2B payment companies process every Robux purchase — they take a cut of every dollar your parents spend.", wow: "Apple takes 30% of every Robux purchase made on iPhone. That's a B2B fee built into Roblox." },
+        { name: "PlayFab (owned by Microsoft)", role: "Game Backend Services", desc: "B2B tools that game studios use to handle player accounts, leaderboards, and matchmaking.", wow: "Microsoft owns the boring infrastructure that powers thousands of games — including their competitors'." },
+        { name: "Unity / Unreal Engine", role: "Game Engines", desc: "Roblox built its own engine, but the developers who make experiences ON Roblox often learn on these B2B engines first.", wow: "Game engines are sold to studios, not to you — pure B2B marketing." },
+        { name: "Salesforce", role: "Brand Partnerships", desc: "Manages Roblox's relationships with brands like Nike, Gucci, and Vans that build experiences on the platform.", wow: "When Nike opened 'Nikeland' in Roblox, that deal was tracked in a B2B sales pipeline." }
+      ]
+    },
+    "nike": {
+      display: "Nike",
+      hook: "Every shoe in your closet has a B2B journey behind it:",
+      reveals: [
+        { name: "Foxconn / Pou Chen", role: "Manufacturing", desc: "B2B factories in Vietnam, Indonesia, and China that actually make Nike shoes. Nike doesn't own a single factory.", wow: "Pou Chen makes shoes for Nike, Adidas, AND Under Armour — they're a B2B factory selling to all three." },
+        { name: "SAP", role: "Supply Chain Software", desc: "Tracks every shoe from factory to warehouse to store. Without it, Nike's supply chain falls apart.", wow: "SAP charges Nike millions a year just to keep their shoe inventory organized." },
+        { name: "Salesforce", role: "Customer Data", desc: "Powers the Nike app and stores info on every member's shoe size, preferences, and shopping history.", wow: "Every 'recommended for you' shoe on Nike.com is generated using Salesforce data tools." },
+        { name: "FedEx Supply Chain", role: "Logistics", desc: "Moves Nike shoes from factories to warehouses to your front door.", wow: "FedEx has whole teams that ONLY work on Nike's shipping — that's B2B account management." },
+        { name: "3M / Vibram", role: "Materials", desc: "B2B companies that make the reflective fabric on running shoes (3M) and the rubber soles (Vibram).", wow: "Half the cool features on your sneakers come from B2B materials companies you've never heard of." }
+      ]
+    },
+    "doritos": {
+      display: "Doritos (PepsiCo)",
+      hook: "Behind every chip is a small army of B2B suppliers:",
+      reveals: [
+        { name: "Cargill / ADM", role: "Corn Suppliers", desc: "Massive B2B agriculture companies that sell millions of pounds of corn to PepsiCo every year.", wow: "Cargill is one of the biggest companies in America and you've probably never heard of them. Pure B2B." },
+        { name: "WestRock / Amcor", role: "Packaging", desc: "B2B companies that design and print the actual Doritos bags — the bright red, the silver foil, the resealable seal.", wow: "There's a whole B2B sales team whose only job is convincing PepsiCo to buy their packaging instead of a competitor's." },
+        { name: "Frito-Lay (owned by PepsiCo)", role: "Distribution", desc: "Has 100,000+ trucks delivering chips to stores. The truck drivers visit thousands of stores per week.", wow: "Frito-Lay's truck route system is one of the biggest B2B distribution networks in America." },
+        { name: "Salesforce", role: "Retail Account Management", desc: "Tracks PepsiCo's relationships with Walmart, Target, 7-Eleven — every store that sells Doritos.", wow: "Getting Doritos onto the shelf at eye level at Target is a B2B sales meeting that takes months." },
+        { name: "Nielsen / Circana", role: "Sales Data", desc: "B2B research companies that tell PepsiCo which Doritos flavors are selling and which aren't.", wow: "When a flavor like 'Roulette' gets discontinued, it's because of a B2B data company's report." }
+      ]
+    },
+    "iphone": {
+      display: "iPhone (Apple)",
+      hook: "An iPhone is a giant B2B project pretending to be a consumer product:",
+      reveals: [
+        { name: "TSMC", role: "Chip Manufacturing", desc: "A Taiwanese B2B company that physically makes the chips in your iPhone. Apple designs them; TSMC builds them.", wow: "If TSMC's main factory had a problem, iPhone production would stop. Worldwide." },
+        { name: "Foxconn", role: "Assembly", desc: "Assembles iPhones in massive factories in China and India. They have over a million employees.", wow: "Foxconn is a B2B company. They don't sell anything to you. They sell assembly services to Apple, Sony, and Microsoft." },
+        { name: "Corning", role: "Gorilla Glass", desc: "The B2B company that makes the scratch-resistant glass on every iPhone screen.", wow: "Corning is over 170 years old. They started by making glass for railway lanterns. Now they make iPhone screens." },
+        { name: "Sony", role: "Camera Sensors", desc: "Yes — Sony, Apple's competitor, makes the camera sensors in iPhones. It's a B2B contract worth billions.", wow: "Apple pays Sony a fortune to make iPhone cameras. They compete in some markets and partner in others." },
+        { name: "Qualcomm", role: "Cellular Modems", desc: "The B2B chip company that makes the part of your iPhone that actually connects to cell towers.", wow: "Apple sued Qualcomm for years, then signed a $4.5 billion deal with them anyway because they had no choice." }
+      ]
+    },
+    "stanley": {
+      display: "Stanley Cup (PMI)",
+      hook: "The cup blew up on TikTok — but the business behind it is pure B2B:",
+      reveals: [
+        { name: "PMI Worldwide", role: "Parent Company", desc: "Stanley is owned by PMI, a B2B company that also makes Aladdin and Migo bottles. They sell to retailers, not consumers.", wow: "When you buy a Stanley at Target, you're really buying a PMI product through a B2B retail relationship." },
+        { name: "Klaviyo", role: "Email Marketing", desc: "Powers every 'New color drop!' email Stanley sends. A B2B tool that ecommerce brands pay for.", wow: "That FOMO email about a limited Stanley color? It went out through a B2B marketing platform." },
+        { name: "Shopify Plus", role: "Online Store Backend", desc: "Stanley's website runs on Shopify Plus — the enterprise version sold B2B to big brands.", wow: "Shopify started as a snowboarding store and is now one of the biggest B2B software companies in the world." },
+        { name: "DHL Supply Chain", role: "Shipping & Warehousing", desc: "Stores Stanley inventory and ships them to stores worldwide. A pure B2B logistics deal.", wow: "When Target runs out of Stanley cups, it's a DHL coordination problem — and a meeting in someone's calendar." },
+        { name: "Influencer Agencies", role: "Creator Marketing", desc: "B2B agencies that pay TikTok creators to do unboxing videos of Stanley cups.", wow: "Most 'organic' Stanley TikToks were arranged by a B2B agency — that's how the cup went viral." }
+      ]
+    },
+    "starbucks": {
+      display: "Starbucks",
+      hook: "Your iced caramel macchiato has a B2B supply chain a mile long:",
+      reveals: [
+        { name: "Coffee Cooperatives", role: "Bean Suppliers", desc: "B2B farmer co-ops in Colombia, Ethiopia, and Guatemala that sell beans directly to Starbucks.", wow: "Starbucks employs whole teams whose entire job is flying to coffee farms and negotiating B2B contracts." },
+        { name: "Sysco / US Foods", role: "Food Distribution", desc: "B2B food distributors that deliver pastries, syrups, and milk to every Starbucks store.", wow: "When the 'pumpkin spice' season starts, it's Sysco trucks delivering syrup to thousands of stores at once." },
+        { name: "Square / Stripe", role: "Payment Processing", desc: "Process credit cards every time you tap to pay at Starbucks.", wow: "These B2B payment companies take a tiny cut (~2%) of EVERY Starbucks purchase. That adds up to billions." },
+        { name: "Salesforce", role: "Loyalty App", desc: "The Starbucks Rewards app runs on Salesforce data tools. It tracks every star you earn.", wow: "Your Starbucks app is one of the most successful loyalty programs ever — and it's powered by B2B software." },
+        { name: "Cintas", role: "Uniforms & Cleaning", desc: "B2B services company that supplies and launders the green aprons baristas wear.", wow: "Even the apron you see at Starbucks is part of a B2B contract." }
+      ]
+    },
+    "netflix": {
+      display: "Netflix",
+      hook: "Netflix says 'no commercials' but it runs on a B2B economy:",
+      reveals: [
+        { name: "AWS", role: "Cloud Hosting", desc: "Netflix runs almost ENTIRELY on Amazon's cloud — even though Amazon Prime Video is a competitor.", wow: "Netflix is one of AWS's biggest customers ever. Amazon literally hosts the platform that competes with Amazon." },
+        { name: "Open Connect (Netflix's CDN)", role: "Video Delivery", desc: "Netflix builds boxes and gives them to internet companies (B2B) so videos stream fast in your house.", wow: "There's probably a Netflix-branded box in your internet provider's data center right now." },
+        { name: "Production Companies", role: "Content Studios", desc: "Most Netflix shows are made by B2B production companies (Shondaland, Bad Robot, etc.) — Netflix pays them to produce.", wow: "Netflix doesn't actually make most of its own shows. It's the world's biggest B2B buyer of TV." },
+        { name: "Conviva", role: "Video Quality Analytics", desc: "A B2B company that monitors video buffering and quality across millions of streams.", wow: "When Netflix is laggy, a B2B analytics tool flags it before any human notices." },
+        { name: "Adobe / Avid", role: "Video Editing Software", desc: "B2B creative software that production teams use to edit Netflix shows.", wow: "Every Stranger Things episode was edited in software sold B2B to studios." }
+      ]
+    },
+    "sephora": {
+      display: "Sephora",
+      hook: "Beauty influencers run on TikTok, but Sephora runs on B2B:",
+      reveals: [
+        { name: "Brand Partnerships (Drunk Elephant, Rare Beauty)", role: "Wholesale Suppliers", desc: "Every brand in Sephora is a B2B vendor. Sephora buys from them and resells to you.", wow: "Sephora is essentially one giant B2B retail negotiation. Selena Gomez doesn't sell Rare Beauty to you — she sells it to Sephora." },
+        { name: "Salesforce Commerce Cloud", role: "Online Store Platform", desc: "Powers Sephora.com — handles cart, checkout, recommendations, the whole site.", wow: "Most major retail websites you use run on B2B commerce platforms like this one." },
+        { name: "SAP", role: "Inventory & Supply Chain", desc: "Tracks every lipstick across thousands of stores and warehouses.", wow: "If a TikTok blows up about a new mascara and Sephora sells out everywhere, SAP is what alerts the team to reorder." },
+        { name: "Loop Returns", role: "Returns Management", desc: "B2B software that handles the entire 'return your foundation' process online.", wow: "Returns are one of the biggest costs in retail. Whole B2B companies exist just to make them less painful." },
+        { name: "Klaviyo / Bluecore", role: "Email & SMS Marketing", desc: "Sends 'YOUR FAVORITE IS BACK IN STOCK' messages — these are pure B2B marketing tools.", wow: "Every personalized email you get from Sephora was set up in a B2B platform by a marketer like me." }
+      ]
+    },
+    "youtube": {
+      display: "YouTube",
+      hook: "Behind your favorite YouTuber is a B2B economy bigger than Hollywood:",
+      reveals: [
+        { name: "Google Cloud / YouTube's data centers", role: "Cloud Infrastructure", desc: "Every video streams from Google's massive global data centers.", wow: "YouTube serves over a billion hours of video PER DAY. The infrastructure cost is unreal." },
+        { name: "Multi-Channel Networks (MCNs)", role: "Creator Management", desc: "B2B companies that manage groups of YouTubers — handle deals, taxes, brand sponsorships.", wow: "Most big YouTubers are part of an MCN. It's a B2B business that takes a cut for handling the boring stuff." },
+        { name: "Google Ads", role: "Advertising Platform", desc: "Brands pay Google through this B2B platform to put ads on YouTube videos.", wow: "Every pre-roll ad you skip is the result of a B2B media-buying transaction. The skip button cost a brand a fraction of a cent." },
+        { name: "VidIQ / TubeBuddy", role: "Creator Tools", desc: "B2B SaaS tools that creators pay for to optimize their video titles, thumbnails, and SEO.", wow: "Even YouTubers have B2B vendors — and a whole industry exists to sell tools to them." },
+        { name: "Talent Agencies (CAA, UTA)", role: "Brand Deals", desc: "Hollywood agencies that broker brand deals for top YouTubers — Mr. Beast, Emma Chamberlain.", wow: "Top creators have agents who do B2B negotiations to land sponsorships from Coca-Cola, Lego, and Apple." }
+      ]
+    },
+    "fortnite": {
+      display: "Fortnite (Epic Games)",
+      hook: "Even battle royale runs on a B2B stack:",
+      reveals: [
+        { name: "Unreal Engine (made by Epic)", role: "Game Engine", desc: "Epic uses its own engine for Fortnite — and licenses it B2B to thousands of other studios for a 5% cut of revenue.", wow: "Unreal Engine is bigger as a B2B product than Fortnite is as a game." },
+        { name: "AWS + Google Cloud", role: "Game Servers", desc: "Fortnite runs across multiple clouds so 100M+ players can match in real time.", wow: "When Fortnite goes down, it's usually a cloud infrastructure problem somebody is paid millions to fix." },
+        { name: "Brand Partnership Agencies", role: "Crossover Deals", desc: "B2B agencies that arrange the Marvel, Star Wars, NFL, and Travis Scott collabs.", wow: "Every skin from a movie or band took a months-long B2B contract negotiation." },
+        { name: "Xsolla / Stripe", role: "V-Bucks Payments", desc: "B2B payment processors that handle V-Bucks purchases globally.", wow: "Different countries use different B2B payment systems for V-Bucks — Japan vs. Brazil vs. the US all run different stacks." },
+        { name: "Music Licensing Agencies (BMG, Sony Music)", role: "In-Game Music Deals", desc: "B2B middlemen that license songs for emotes and concerts in Fortnite.", wow: "Every Fortnite emote with a song attached is a B2B licensing deal that someone negotiated in a meeting." }
+      ]
+    },
+    "tesla": {
+      display: "Tesla",
+      hook: "Tesla looks consumer-cool but it's a B2B parts machine:",
+      reveals: [
+        { name: "Panasonic / CATL", role: "Battery Cells", desc: "Tesla doesn't make most of its batteries. B2B partners in Japan and China do.", wow: "Tesla's biggest cost — batteries — comes from B2B suppliers. The whole company depends on these contracts." },
+        { name: "TSMC", role: "AI Chip Manufacturing", desc: "Tesla designs its own self-driving chips, then pays TSMC (a B2B foundry in Taiwan) to actually build them.", wow: "Even when Tesla 'designs its own chip,' it's a B2B chain — design at Tesla, manufacture at TSMC." },
+        { name: "Bosch / Continental", role: "Auto Parts", desc: "B2B European auto suppliers that make parts like wipers, brakes, and sensors for almost every car brand.", wow: "Bosch sells parts to Tesla, BMW, Ford, and Toyota. Pure B2B — you've never seen a Bosch ad on TikTok." },
+        { name: "Tesla Supercharger Network (B2B side)", role: "Network Infrastructure", desc: "Tesla now sells access to its Supercharger network B2B to Ford and other brands.", wow: "Tesla's charging network is becoming a B2B product — they earn money even when a Ford charges up." },
+        { name: "Social Ad Platforms", role: "Brand Marketing", desc: "Tesla famously doesn't run TV ads, but uses social platforms — those are B2B media buys.", wow: "When Tesla decides to advertise, it becomes a B2B sales pitch from social platforms to Tesla's marketing team." }
+      ]
+    },
+    "mcdonalds": {
+      display: "McDonald's",
+      hook: "Fast food is one of the biggest B2B operations on Earth:",
+      reveals: [
+        { name: "Tyson Foods / Cargill", role: "Meat Suppliers", desc: "Massive B2B meat companies that supply chicken, beef, and pork to McDonald's globally.", wow: "Tyson Foods sells billions of dollars of food to McDonald's every year. You'd never know — it's all B2B." },
+        { name: "Coca-Cola", role: "Beverage Partner", desc: "Coke has a special B2B relationship with McDonald's — even the syrup formulas are different.", wow: "McDonald's Coca-Cola tastes different on purpose. It's a custom B2B recipe." },
+        { name: "HAVI", role: "Logistics Partner", desc: "A B2B company that runs almost the entire McDonald's supply chain — frozen patties, buns, lettuce, all of it.", wow: "If HAVI's trucks stopped tomorrow, every McDonald's in the country would run out of food in days." },
+        { name: "Salesforce / Adobe", role: "Marketing Tech", desc: "McDonald's uses these B2B platforms for the app, loyalty program, and marketing emails.", wow: "When you get a 'free fries' coupon in the app, that's a B2B martech tool deciding to send it to you." },
+        { name: "Franchisee Network", role: "Independent Operators", desc: "Most McDonald's are owned by independent franchisees — McDonald's corporate sells them supplies and brand rights.", wow: "McDonald's corporate is essentially a B2B brand that licenses to small business owners." }
+      ]
+    },
+    "disney": {
+      display: "Disney+ / Disney",
+      hook: "The happiest place on Earth runs on a fortress of B2B contracts:",
+      reveals: [
+        { name: "AWS", role: "Cloud Hosting", desc: "Disney+ streams from Amazon's cloud, just like Netflix. A B2B contract worth billions.", wow: "Even Disney — which competes with Amazon Prime Video — pays Amazon to run its streaming service." },
+        { name: "Toy Manufacturers (Hasbro, Funko, Lego)", role: "B2B Licensing", desc: "Disney licenses Marvel, Star Wars, and Princess characters B2B to toy companies — they pay royalties on every toy.", wow: "Every Spider-Man toy you've ever owned put royalty money in Disney's pocket via B2B licensing." },
+        { name: "Theme Park Suppliers", role: "Park Operations", desc: "Thousands of B2B vendors supply Disney parks — from food to fireworks to ride parts.", wow: "Even the churros at Disneyland come from a B2B food vendor with a custom Disney contract." },
+        { name: "Adobe / Autodesk", role: "Animation Software", desc: "B2B creative software used to make Pixar movies, Disney animated films, and the Marvel CGI you love.", wow: "Frozen 2 was animated using software that Adobe sold Disney B2B." },
+        { name: "Visa / Mastercard", role: "Payment Partnerships", desc: "Disney has B2B credit card deals worth hundreds of millions per year, including a co-branded Disney Visa.", wow: "When you tap a Disney Visa to buy a Mickey ear hat, multiple B2B partnerships just fired off in the background." }
+      ]
+    },
+    "gum": {
+      display: "Gum",
+      hook: "That stick of gum has a stranger B2B supply chain than you'd think:",
+      reveals: [
+        { name: "Mars Wrigley", role: "Gum Empire", desc: "Owns Extra, 5 Gum, Trident, Juicy Fruit, and Bubblicious — plus M&M's, Snickers, and Skittles. Mostly a B2B brand managing dozens of consumer brands.", wow: "Most of the gum you've ever chewed came from one company. You just didn't know it." },
+        { name: "Givaudan / Firmenich", role: "Flavor Designers", desc: "B2B 'flavor houses' that engineer the actual taste of Spearmint, Watermelon, or Cinnamon. Same companies that flavor your soda and chips.", wow: "Most gum flavors come from just 4 B2B companies in Switzerland and France." },
+        { name: "Cargill / Tate & Lyle", role: "Sweetener Suppliers", desc: "B2B agriculture giants that supply the sorbitol, xylitol, and sugar that goes into every piece of gum.", wow: "The 'sugar-free' part of your gum was sold to the gum company by a B2B chemicals supplier." },
+        { name: "Core-Mark / McLane", role: "Convenience Distribution", desc: "B2B distributors that get gum into 7-Eleven, gas stations, vending machines, and grocery checkout aisles.", wow: "When gum sits at the checkout counter where you can't help noticing it, that placement is a B2B deal worth millions." },
+        { name: "Sonoco / Sealed Air", role: "Packaging", desc: "B2B suppliers that make the foil wrappers, blister packs, and pop-up boxes.", wow: "Even the satisfying 'pop' when you push a gum out of the package is a deliberate B2B packaging design choice." }
+      ]
+    },
+    "fidget": {
+      display: "Fidget Toys",
+      hook: "Pop Its and fidget spinners had a B2B empire behind their playground reign:",
+      reveals: [
+        { name: "Yiwu Wholesale Market (China)", role: "Manufacturing Hub", desc: "Most fidget toys come from B2B factories in Yiwu, China — the largest small-commodities market in the world.", wow: "One Chinese city makes most of the small toys, keychains, and trinkets in the world. All B2B." },
+        { name: "Alibaba / 1688.com", role: "B2B Marketplaces", desc: "Online wholesale platforms where retailers and small brands buy 1,000+ fidget toys at a time.", wow: "Anyone could become a 'fidget toy brand' in a weekend by ordering bulk from Alibaba and slapping a name on it." },
+        { name: "Amazon / TikTok Shop", role: "Distribution Algorithms", desc: "Their algorithms decide which fidget brands go viral and which die. Pure B2B platform power.", wow: "When fidget spinners exploded in 2017, Amazon's algorithm picked the winners. Brands rose and fell based on B2B platform decisions." },
+        { name: "Influencer Agencies", role: "Trend Creation", desc: "B2B agencies that pay TikTok and YouTube creators to demonstrate the latest fidget toy.", wow: "Most 'viral' toy trends are not organic. A B2B agency seeded the videos you saw." },
+        { name: "Patent Lawyers", role: "IP Battles", desc: "Fidget Cube was a Kickstarter that immediately got copied by B2B factories. Whole law firms specialize in toy IP fights.", wow: "There's a niche B2B legal industry whose entire job is fighting over toy designs you've already forgotten." }
+      ]
+    },
+    "makeup": {
+      display: "Makeup (the whole industry)",
+      hook: "That tinted lip oil has a long B2B chain before it ever touches your face:",
+      reveals: [
+        { name: "Cosmax / Kolmar Korea / Intercos", role: "Cosmetic Manufacturers", desc: "Korean and Italian B2B labs that actually formulate and produce most of the makeup brands you've heard of.", wow: "Drunk Elephant, Glossier, and Sephora's house brand might all come out of the same Korean lab." },
+        { name: "Private Label Suppliers", role: "Behind-the-Scenes Formulators", desc: "B2B suppliers create the actual product. Brands buy it, customize the packaging, slap on a name.", wow: "Two brands with totally different vibes might come from the same factory tank, just packaged differently." },
+        { name: "HCP / Topline Packaging", role: "Compact & Tube Designers", desc: "B2B packaging firms that design those satisfying click-shut compacts and squeezy lip gloss tubes.", wow: "The 'aesthetic' packaging on your favorite makeup is designed by B2B firms that specialize in tiny containers." },
+        { name: "Sephora / Ulta", role: "Retail Buyers", desc: "These chains are the biggest B2B buyers of beauty. Getting on their shelf can make or break a new brand.", wow: "Selena Gomez doesn't sell Rare Beauty to you — she sells it B2B to Sephora, who then sells it to you." },
+        { name: "Klaviyo / Yotpo", role: "Email & Reviews", desc: "B2B platforms that send the 'restock alert!' emails and host 'verified reviewer' badges on brand sites.", wow: "Every personalized 'we miss you, here's 15% off' email from a beauty brand was set up in a B2B marketing platform." }
+      ]
+    },
+    "lunchbox": {
+      display: "Lunch Boxes (Bentgo, OmieBox, Yumbox)",
+      hook: "Your bento box rode a global B2B chain to get to your table:",
+      reveals: [
+        { name: "Chinese B2B Factories", role: "Manufacturing", desc: "Most lunch boxes — Bentgo, OmieBox, Yumbox — are made by B2B factories in China, often in the same industrial cities.", wow: "Different cute lunch box brands you've seen on Instagram might come from neighboring B2B factories." },
+        { name: "Shopify Plus", role: "Online Store Backend", desc: "Most lunch box brands run their websites on Shopify Plus — the enterprise version sold B2B to fast-growing brands.", wow: "Every cute mom-influencer lunch box brand has a Shopify Plus contract running quietly in the background." },
+        { name: "Klaviyo", role: "Back-to-School Email Marketing", desc: "Sends every 'New Color Drop!' and 'Back to School Sale!' email lunch box brands send.", wow: "That 'limited edition pink Bentgo' email your mom got? Sent automatically by a B2B marketing tool." },
+        { name: "Target / Costco / Amazon", role: "Retail Buyers", desc: "These retail giants make-or-break lunch box brands. A Target deal can launch a brand overnight.", wow: "When Bentgo became huge, it was a B2B Target deal that did it — not just TikTok." },
+        { name: "Influencer Agencies", role: "Mom-fluencer Marketing", desc: "B2B agencies that pay 'lunch packing' moms on Instagram and TikTok to feature their brand of bento.", wow: "Many 'viral mom lunch hacks' you've seen are actually paid B2B sponsorships." }
+      ]
+    }
+  };
+
+  const aliases = {
+    "spotifty": "spotify", "spotyfy": "spotify",
+    "tic tok": "tiktok", "tik tok": "tiktok", "tictoc": "tiktok",
+    "robux": "roblox",
+    "nikes": "nike", "air force 1": "nike", "air jordan": "nike", "jordans": "nike",
+    "dorito": "doritos", "cheetos": "doritos", "takis": "doritos", "fritos": "doritos", "lays": "doritos", "chips": "doritos", "pepsi": "doritos", "pepsico": "doritos",
+    "apple": "iphone", "iphones": "iphone", "ipad": "iphone", "macbook": "iphone", "airpods": "iphone",
+    "stanley cup": "stanley", "stanley tumbler": "stanley", "tumbler": "stanley", "owala": "stanley", "hydroflask": "stanley", "hydro flask": "stanley", "yeti": "stanley",
+    "starbuck": "starbucks", "coffee": "starbucks", "frappuccino": "starbucks",
+    "stranger things": "netflix", "wednesday": "netflix",
+    "ulta": "sephora",
+    "drunk elephant": "makeup", "rare beauty": "makeup", "sol de janeiro": "makeup", "glossier": "makeup", "fenty": "makeup", "elf": "makeup", "e l f": "makeup", "lip gloss": "makeup", "lipgloss": "makeup", "lip oil": "makeup", "skincare": "makeup", "mascara": "makeup", "blush": "makeup", "foundation": "makeup",
+    "youtube shorts": "youtube", "you tube": "youtube",
+    "epic games": "fortnite", "minecraft": "fortnite", "valorant": "fortnite", "call of duty": "fortnite",
+    "teslas": "tesla", "elon musk": "tesla", "cybertruck": "tesla", "model 3": "tesla", "model y": "tesla",
+    "mcdonald": "mcdonalds", "mc donalds": "mcdonalds", "big mac": "mcdonalds", "chick-fil-a": "mcdonalds", "chick fil a": "mcdonalds", "chipotle": "mcdonalds", "wendys": "mcdonalds",
+    "disney plus": "disney", "marvel": "disney", "star wars": "disney", "pixar": "disney",
+    "trident": "gum", "extra": "gum", "5 gum": "gum", "five gum": "gum", "bubblicious": "gum", "juicy fruit": "gum", "wrigley": "gum", "mars wrigley": "gum", "bubble gum": "gum", "bubblegum": "gum", "chewing gum": "gum",
+    "fidget toy": "fidget", "fidget spinner": "fidget", "fidget cube": "fidget", "pop it": "fidget", "popit": "fidget", "pop-it": "fidget", "fidgets": "fidget", "stress ball": "fidget", "spinner": "fidget",
+    "lunch box": "lunchbox", "lunch-box": "lunchbox", "bentgo": "lunchbox", "omiebox": "lunchbox", "omie box": "lunchbox", "yumbox": "lunchbox", "bento": "lunchbox", "bento box": "lunchbox", "lunchbag": "lunchbox", "lunch bag": "lunchbox"
+  };
+
+  const fallback = {
+    display: "any brand you love",
+    hook: "I don't have that specific brand in the database — but here's the universal B2B stack EVERY consumer brand uses:",
+    reveals: [
+      { name: "AWS / Google Cloud / Microsoft Azure", role: "Cloud Hosting", desc: "If a brand has a website or app, it almost certainly runs on one of these three B2B cloud giants.", wow: "Three companies host most of the modern internet. All B2B." },
+      { name: "Stripe / Adyen", role: "Payments", desc: "Almost every online checkout in 2026 runs on a B2B payment processor.", wow: "When you tap 'pay,' a B2B company moves the money — the brand never touches it directly." },
+      { name: "Salesforce", role: "Customer Database", desc: "Track every customer, every email, every campaign. Sold B2B to almost every Fortune 500.", wow: "Salesforce is one of the biggest B2B software companies in history — and you've probably never used it directly." },
+      { name: "Klaviyo / Mailchimp", role: "Email Marketing", desc: "Send promo emails. Sold B2B to brands.", wow: "Every 'Hey [Your Name], we miss you!' email was scheduled in a B2B marketing tool." },
+      { name: "FedEx / UPS / DHL Supply Chain", role: "Logistics", desc: "Move goods from factories to warehouses to your door. Massive B2B shipping contracts.", wow: "When you wonder how a package shipped overnight, it's because of a B2B logistics deal worth millions." }
+    ]
+  };
+
+  const exampleBrands = ["Spotify", "Roblox", "iPhone", "TikTok", "Nike", "Stanley", "Doritos", "Gum", "Makeup", "Fidget Toy", "Lunch Box", "Fortnite"];
+
+  function normalizeKey(input) {
+    const cleaned = input.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "");
+    if (data[cleaned]) return cleaned;
+    if (aliases[cleaned]) return aliases[cleaned];
+    const noSpace = cleaned.replace(/ /g, "");
+    if (data[noSpace]) return noSpace;
+    if (aliases[noSpace]) return aliases[noSpace];
+    return null;
+  }
+
+  function renderResults(input) {
+    const key = normalizeKey(input);
+    const brand = key ? data[key] : fallback;
+    const displayName = key ? brand.display : `"${input}"`;
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    const header = document.createElement("div");
+    header.className = "results-header";
+    header.innerHTML = `
+      <h2>Behind ${displayName}</h2>
+      <p>${brand.hook}</p>
+    `;
+    results.appendChild(header);
+
+    brand.reveals.forEach((r, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.animationDelay = `${idx * 0.05}s`;
+      card.innerHTML = `
+        <div class="role">${r.role}</div>
+        <h3>${r.name}</h3>
+        <p>${r.desc}</p>
+        <p class="wow">${r.wow}</p>
+      `;
+      results.appendChild(card);
+    });
+
+    const closer = document.createElement("div");
+    closer.className = "closer";
+    closer.innerHTML = `
+      <h2>This is a real career. It's mine.</h2>
+      <p>I'm a <strong>B2B marketer</strong>. I help companies sell to other companies — like the ones you just saw.</p>
+      <p>And I built this whole game in about 30 minutes by talking to AI. That's <strong>vibecoding</strong>.</p>
+      <p class="small">Want to learn more? Come talk to me at the booth.</p>
+    `;
+    results.appendChild(closer);
+
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const chips = document.getElementById("exampleChips");
+  exampleBrands.forEach(b => {
+    const chip = document.createElement("button");
+    chip.className = "chip";
+    chip.textContent = b;
+    chip.addEventListener("click", () => {
+      document.getElementById("brandInput").value = b;
+      renderResults(b);
+    });
+    chips.appendChild(chip);
+  });
+
+  document.getElementById("revealBtn").addEventListener("click", () => {
+    const v = document.getElementById("brandInput").value;
+    if (v.trim()) renderResults(v);
+  });
+
+  document.getElementById("brandInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const v = e.target.value;
+      if (v.trim()) renderResults(v);
+    }
+  });
+</script>
+</body>
+</html>
